@@ -1,0 +1,61 @@
+<html>
+
+<head>
+	<title>Test Lazy Secure Image Component</title>
+	<script src="./LSI.js"></script>
+	<style>
+		/* loading-image.css */
+		lazy-image {
+			display: inline-block;
+			/* 确保它能像 <img> 一样布局 */
+			min-width: 1px;
+			min-height: 1px;
+			/* 可以根据实际情况设置一个默认尺寸 */
+			width: 100%;
+			height: auto;
+			position: relative;
+			/* 如果需要对内部元素进行绝对定位 */
+		}
+
+		/* 内部的 img 默认隐藏，或者使用 loading-src */
+		lazy-image>img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			display: block;
+		}
+
+		/* 可以在图片加载成功前给 img 添加一个 placeholder 样式 */
+		lazy-image[data-loaded="false"]>img {
+			filter: blur(5px);
+			/* 可选：给占位图添加模糊效果 */
+		}
+	</style>
+</head>
+
+<body>
+	<div style="height: 1000px;width: 100%;background-color: beige;"></div>
+	<lazy-image data-id="product-123" data-src="https://example.com/actual-image.jpg" data-base64=""
+		loading-src="data:image/svg+xml;utf8,<svg ...>..."></lazy-image>
+	<div style="height: 1000px;width: 100%;background-color: beige;"></div>
+	<lazy-image data-id="avatar-456" data-src="/assets/images/another-image.png"
+		loading-src="/assets/images/loading.gif"></lazy-image>
+	<script>
+		document.addEventListener('load-start', function (e) {
+			const customId = e.detail.id;
+			console.log(`[自定义逻辑] ID 为 ${customId} 的图片开始加载。`);
+
+			// 可以在这里根据 ID 修改 data-src 或 data-base64
+			// 例如：
+			// if (customId === 'product-123') {
+			//    e.target.dataset.src = '/api/get-image-for-product/123';
+			// }
+		});
+
+		document.addEventListener('load-success', function (e) {
+			const customId = e.detail.id;
+			console.log(`[自定义逻辑] ID 为 ${customId} 的图片加载成功。`);
+		});
+	</script>
+</body>
+</html>
